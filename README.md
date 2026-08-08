@@ -48,7 +48,7 @@ Node 22, Chrome 116+.
 
 ---
 
-# Part I — Architecture
+# Part I Architecture
 
 <a name="1"></a>
 ## 1. Your client cannot live in the service worker
