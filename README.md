@@ -896,7 +896,7 @@ libxmtp still logged:
 WARN CORE sqlcipherCodecAttach: no codec attached to db
 ```
 
-And the resulting file begins with the literal bytes `SQLite format 3` — the
+And the resulting file begins with the literal bytes `SQLite format 3`  the
 **plaintext** SQLite header. An encrypted sqlcipher database begins with random
 bytes.
 
@@ -908,7 +908,7 @@ head -c 16 .data/<agent>/*.db3
 
 I do not know whether this is a platform limitation, a defect, or encryption applied
 at a different layer, and I'm not going to guess. **Transport encryption is
-unaffected** — messages are still end-to-end encrypted in flight. This is about the
+unaffected**  messages are still end-to-end encrypted in flight. This is about the
 copy at rest on your server.
 
 **Check it on your own deployment before assuming at-rest encryption.** Put the
@@ -931,9 +931,8 @@ The detector assumed "warning" in a sentence meant a warning — until it met th
 words *"no warning signs found"*.
 
 Each fix was small. Finding them was not. The tests that caught them weren't
-checking that features work — they were asking what happens at the exact point where
+checking that features work they were asking what happens at the exact point where
 one assumption stops being true.
 
 ---
 
-*Corrections and counter-examples welcome — particularly on section 19.*
