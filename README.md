@@ -4,10 +4,8 @@
 
 I built a browser side panel that is a full [XMTP](https://xmtp.org) client, plus
 three agents that coordinate over XMTP itself. Along the way I hit a long series of
-problems that no documentation warned me about — mostly because they only appear
+problems that no documentation warned me about mostly because they only appear
 where two ecosystems meet: libxmtp's requirements and Manifest V3's restrictions.
-
-This is what I wish someone had written first.
 
 Every section follows the same shape: **the symptom you'll actually see**, **why it
 happens**, **what to do**, and working code. Where I don't know something, I say so.
@@ -19,31 +17,31 @@ Node 22, Chrome 116+.
 
 ## Contents
 
-**Part I — Architecture**
+**Part I Architecture**
 1. [Your client cannot live in the service worker](#1)
 2. [`chrome.storage` does not exist in an offscreen document](#2)
 3. [The build can silently produce a broken artifact](#3)
 4. [Vite reads `.env` from the wrong directory](#4)
 
-**Part II — Identity and wallets**
+**Part II Identity and wallets**
 5. [Content scripts cannot see the user's wallet](#5)
 6. [`activeTab` is not enough for a side panel](#6)
 7. [You need the wallet address before the client exists](#7)
 8. [Installations are a budget you can exhaust](#8)
 
-**Part III — Agents**
+**Part III Agents**
 9. [Multiple agents in one group will melt down](#9)
 10. [Streams are not a delivery guarantee](#10)
 11. [Node's type stripping does not rewrite `.js` to `.ts`](#11)
 12. [Other clients create groups where you expect DMs](#12)
 
-**Part IV — Design decisions that paid off**
+**Part IV Design decisions that paid off**
 13. [Carry protocol data in standard text](#13)
 14. [Keep routing deterministic](#14)
 15. [Surface disagreement instead of merging it](#15)
 16. [Treat retrieved content as hostile](#16)
 
-**Part V — Practical**
+**Part V Practical**
 17. [SDK typing quirks](#17)
 18. [The tests that actually caught things](#18)
 19. [One thing to verify yourself](#19)
@@ -63,7 +61,7 @@ works once and dies quietly.
 - `@xmtp/browser-sdk` runs libxmtp in a **Web Worker** with a WASM module. MV3
   service workers cannot construct Web Workers.
 - The SDK's SQLite database uses the **OPFS SyncAccessHandle Pool VFS**, which does
-  not support concurrent connections. The browser-sdk README does document this —
+  not support concurrent connections. The browser-sdk README does document this
   it tells you to prevent multiple tabs from accessing your app simultaneously. In
   an extension that constraint bites harder than you'd expect: a second browser
   window means a second side panel, and now you have two clients on one database.
@@ -72,7 +70,7 @@ Service workers are also terminated aggressively, so a client there is torn down
 mid-stream.
 
 **What to do.** Put the client in an **offscreen document**. It is a singleton per
-profile — exactly the cardinality the SDK requires.
+profile exactly the cardinality the SDK requires.
 
 ```js
 // service worker
@@ -134,7 +132,7 @@ TypeError: Cannot read properties of undefined (reading 'local')
 ```
 
 **Why.** Offscreen documents expose **only `chrome.runtime`**. Everything else —
-`chrome.storage`, `chrome.tabs`, all of it — is undefined. This is documented, but
+`chrome.storage`, `chrome.tabs`, all of it is undefined. This is documented, but
 the error gives you no hint that this is the reason, and the code that fails may be
 a shared module that works fine everywhere else.
 
